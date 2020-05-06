@@ -59,7 +59,7 @@ They have a toplevel id and a toplevel content property:
 You can open them with nu and feed it into a command like `kv-upsert`:
 
 ```
-❯ ls | get name | open $it | kv-upsert
+❯ ls | open $it.name | kv-upsert
 ```
 
 If the `id` and/or `content` column are named differently, you can customize it via `--id-column` and `--content-column` respectively on `kv-upsert`.
