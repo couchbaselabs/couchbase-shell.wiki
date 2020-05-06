@@ -46,7 +46,6 @@ They have a toplevel id and a toplevel content property:
    "foo": "bar"
  }
 }
-~/tmp/foof
 ❯ cat b.json
 {
 	"id": "id2",
