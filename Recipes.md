@@ -20,6 +20,50 @@ open input.csv | kv-get
 
 If the ID column has a different name, you can either rename it via nushell or use the `--id-column` flag on the `kv-get command`.
 
+# Importing Data
+
+## Loading a list of json files from a directory
+
+Imagine in your directory you have two json files:
+
+```
+❯ ls
+───┬────────┬──────┬──────┬───────────
+ # │ name   │ type │ size │ modified
+───┼────────┼──────┼──────┼───────────
+ 0 │ a.json │ File │ 51 B │ 1 min ago
+ 1 │ b.json │ File │ 50 B │ 1 min ago
+───┴────────┴──────┴──────┴───────────
+```
+
+They have a toplevel id and a toplevel content property:
+
+```
+❯ cat a.json
+{
+ "id": "id1",
+ "content": {
+   "foo": "bar"
+ }
+}
+~/tmp/foof
+❯ cat b.json
+{
+	"id": "id2",
+	"content": {
+		"bar": "baz"
+	}
+}
+```
+
+You can open them with nu and feed it into a command like `kv-upsert`:
+
+```
+❯ ls | get name | open $it | kv-upsert
+```
+
+If the `id` and/or `content` column are named differently, you can customize it via `--id-column` and `--content-column` respectively on `kv-upsert`.
+
 # Fake Data
 The shell ships the `fake` utility which you can use to either just return fake data or store it into couchbase directly.
 
