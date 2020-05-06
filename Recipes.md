@@ -22,7 +22,7 @@ If the ID column has a different name, you can either rename it via nushell or u
 
 # Importing Data
 
-## List of JSON files from a Directory
+## Multiple JSON files from a Directory
 
 Imagine in your directory you have two json files:
 
