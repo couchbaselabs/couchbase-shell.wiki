@@ -41,17 +41,17 @@ They have a toplevel id and a toplevel content property:
 ```
 ❯ cat a.json
 {
- "id": "id1",
- "content": {
-   "foo": "bar"
- }
+  "id": "id1",
+  "content": {
+    "foo": "bar"
+  }
 }
 ❯ cat b.json
 {
-	"id": "id2",
-	"content": {
-		"bar": "baz"
-	}
+  "id": "id2",
+  "content": {
+    "bar": "baz"
+  }
 }
 ```
 
